@@ -5,6 +5,7 @@ interface usuario {
   nome: string;
   email: string;
   senha: string;
+    create_time: Date;
 }
 
 const getUsuariosAll = async () => {
@@ -18,16 +19,16 @@ const getUsuarioById = async (id: number) => {
 }
 
 const newUsuario = async (body: usuario) => {
-  const { nome, email, senha } = body
-  const query = 'INSERT INTO usuario (nome, email, senha) VALUES (?, ?, ?)'
-  const [result] = await connectionModels.execute(query, [nome, email, senha])
+  const { nome, email, senha, create_time } = body
+  const query = 'INSERT INTO usuario (nome, email, senha, create_time) VALUES (?, ?, ?, ?)'
+  const [result] = await connectionModels.execute(query, [nome, email, senha, create_time ?? new Date()])
   return result
 }
 
 const editarUsuario = async (id: number, body: usuario) => {
-  const { nome, email, senha } = body
-  const query = 'UPDATE usuario SET nome = ?, email = ?, senha = ? WHERE id = ?'
-  const [editarUsuario] = await connectionModels.execute(query, [nome, email, senha, id])
+  const { nome, email, senha, create_time } = body
+  const query = 'UPDATE usuario SET nome = ?, email = ?, senha = ?, create_time = ? WHERE id = ?'
+  const [editarUsuario] = await connectionModels.execute(query, [nome, email, senha, create_time, id])
   return editarUsuario
 }
 

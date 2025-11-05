@@ -42,7 +42,7 @@ const editarProduto = async (req: Request, res: Response) => {
     return res.status(400).json({ message: 'Dados inválidos' })
   }
   const result = await produtoModels.editarProduto(id, req.body)
-  return result
+  return res.status(200).json(result)
 }
 
 const removerProduto = async (req: Request, res: Response) => {
